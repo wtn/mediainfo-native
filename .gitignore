@@ -1,5 +1,6 @@
 Gemfile.lock
 tmp/
+lib/*.bundle
 lib/*.so
 *.gem
 *.swp
