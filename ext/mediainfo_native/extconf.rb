@@ -6,11 +6,10 @@ if (mediainfo_cfg = pkg_config('libmediainfo'))
     abort 'Failed to test-link against libmediainfo.'
   end
 
-  non_std_location = mediainfo_cfg.detect { |flag| flag =~ /^-L/ }
-  if non_std_location
-    non_std_location.gsub!('-L', '')
-    $LDFLAGS << " -Wl,-rpath,#{non_std_location}"
-    message "embedding path to library into libmediainfo.so: #{non_std_location}\n"
+  rpath_dirs = mediainfo_cfg.join(' ').scan(/-L(\S+)/).flatten
+  unless rpath_dirs.empty?
+    rpath_dirs.each { |dir| $LDFLAGS << " -Wl,-rpath,#{dir}" }
+    message "embedding path(s) to library into mediainfo_native: #{rpath_dirs.join(' ')}\n"
   end
 
   with_cppflags("#{(mediainfo_cfg.detect { |flag| flag =~ /^-I/ })}") do
