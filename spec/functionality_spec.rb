@@ -7,7 +7,16 @@ describe MediaInfoNative::MediaInfo do
     it 'raises an error for missing files' do
       expect {
         subject.inform('nonexist')
-      }.to raise_error(/no file opened/)
+      }.to raise_error(/failed to open/)
+    end
+
+    it 'raises an error when a file is already open' do
+      subject.open(video_mov) do
+        expect {
+          subject.inform(audio_caf)
+        }.to raise_error(/already opened a file/)
+        expect(subject.is_open?).to be(true)
+      end
     end
 
     it 'works with an mov file' do

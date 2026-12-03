@@ -66,6 +66,16 @@ extern "C"
     return Qnil;
   }
 
+  static void check_open_result(int result)
+  {
+    switch(result) {
+    case 1:
+      rb_raise(rb_eStandardError, "already opened a file");
+    case 2:
+      rb_raise(rb_eStandardError, "failed to open");
+    }
+  }
+
   static void* miw_open_without_gvl(void* ptr) {
     OpenParams* params = (OpenParams*) ptr;
     params->result = params->miw->open(params->path);
@@ -80,12 +90,7 @@ extern "C"
     OpenParams params = { miw, value_to_mediainfo_string(path), 0 };
     rb_thread_call_without_gvl(miw_open_without_gvl, (void*) &params, NULL, NULL);
 
-    switch(params.result) {
-    case 1:
-      rb_raise(rb_eStandardError, "already opened a file");
-    case 2:
-      rb_raise(rb_eStandardError, "failed to open");
-    }
+    check_open_result(params.result);
 
     if(rb_block_given_p())
       return rb_ensure(rb_yield, Qnil, miw_close, self);
@@ -112,7 +117,8 @@ extern "C"
     Check_Type(path, T_STRING);
     GET_WRAPPER(miw);
 
-    miw->open(value_to_mediainfo_string(path));
+    int result = miw->open(value_to_mediainfo_string(path));
+    check_open_result(result);
     VALUE inform = miw->inform();
     miw->close();
 
