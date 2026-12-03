@@ -27,6 +27,16 @@ describe MediaInfoNative::MediaInfo do
       end
     end
 
+    context 'with an options hash without ignore_continuous_file_names' do
+      subject { MediaInfoNative::MediaInfo.new({}) }
+
+      it 'does not report the sequence as a video' do
+        subject.open(@testfile) do
+          expect(subject.video?).to be_falsey
+        end
+      end
+    end
+
     context 'with disabled continuous file names test' do
       subject { MediaInfoNative::MediaInfo.new(ignore_continuous_file_names: true) }
 

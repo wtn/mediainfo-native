@@ -51,7 +51,8 @@ extern "C"
       Check_Type(opts, T_HASH);
 
       VALUE vicfn = rb_hash_aref(opts, ID2SYM(rb_intern("ignore_continuous_file_names")));
-      ignore_continuous_file_names = TYPE(vicfn) == T_TRUE;
+      if(!NIL_P(vicfn))
+        ignore_continuous_file_names = RTEST(vicfn);
     }
 
     MediaInfoWrapper* miw = new MediaInfoWrapper(ignore_continuous_file_names);
