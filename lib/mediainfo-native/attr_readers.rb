@@ -1,3 +1,5 @@
+require 'time'
+
 module MediaInfoNative
   module AttrReaders
     def supported_attribute(attribute)

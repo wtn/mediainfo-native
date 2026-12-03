@@ -1,3 +1,5 @@
+require 'fileutils'
+require 'tmpdir'
 require 'spec_helper'
 
 describe MediaInfoNative::MediaInfo do
@@ -57,6 +59,21 @@ describe MediaInfoNative::MediaInfo do
     it 'interprets CAF sample rate correctly' do
       subject.open(audio_caf) do
         expect(subject.audio.sample_rate).to be(44100)
+      end
+    end
+
+    it 'parses dates without the caller requiring time' do
+      lib = File.expand_path('../../lib', __FILE__)
+      script = 'm = MediaInfoNative::MediaInfo.new; m.open(ARGV[0]) { print m.last_modification_date.to_i }'
+      mtime = Time.utc(2020, 5, 6, 7, 8, 9)
+
+      Dir.mktmpdir do |dir|
+        file = File.join(dir, 'video.mov')
+        FileUtils.cp(video_mov, file)
+        File.utime(mtime, mtime, file)
+        output = IO.popen([RbConfig.ruby, '-I', lib, '-r', 'mediainfo-native', '-e', script, file], &:read)
+
+        expect(output.to_i).to be_within(86_400).of(mtime.to_i)
       end
     end
 
