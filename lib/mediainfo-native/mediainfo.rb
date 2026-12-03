@@ -53,18 +53,7 @@ module MediaInfoNative
     end
 
     def respond_to?(meth, include_all = false)
-      begin
-        case @streams.size
-        when 0
-          false
-        when 1
-          @streams.first.respond_to?(meth, include_all)
-        when [:[], :count].include?(meth)
-          true
-        else
-          raise SingleStreamAPIError
-        end
-      end || super
+      (@streams.size == 1 && @streams.first.respond_to?(meth, include_all)) || super
     end
 
     def method_missing(m, *a, &b)
