@@ -104,7 +104,7 @@ extern "C"
   {
     GET_WRAPPER(miw);
 
-    return miw->wrapStreams();
+    return miw->wrapStreams(self);
   }
 
   static VALUE miw_inform(VALUE self, VALUE path)
@@ -221,14 +221,14 @@ void MediaInfoWrapper::close()
   file_opened = false;
 }
 
-VALUE MediaInfoWrapper::wrapStreams()
+VALUE MediaInfoWrapper::wrapStreams(VALUE owner)
 {
   CHECK_OPEN;
 
   VALUE ary = rb_ary_new();
   for(unsigned int st = 0; st < ((unsigned int) STREAM_TYPE_MAX); ++st) {
     for(unsigned int count = 0; count < mi->Count_Get(convertToMediaInfoStreamType(st)); ++count) {
-      BaseStream* bs = new BaseStream((StreamType) st, count, this);
+      BaseStream* bs = new BaseStream((StreamType) st, count, this, owner);
       rb_ary_push(ary, bs->wrap());
     }
   }

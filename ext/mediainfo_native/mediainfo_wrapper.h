@@ -20,7 +20,7 @@ public:
   int   open(MediaInfoDLL::String path);
   bool  isOpen() const;
   void  close();
-  VALUE wrapStreams();
+  VALUE wrapStreams(VALUE owner);
 
   VALUE inform() const;
   VALUE option() const;

@@ -13,6 +13,11 @@ namespace MediaInfoNative
 extern "C"
 {
 
+  static void bs_mark(void* ptr)
+  {
+    ((BaseStream*) ptr)->mark();
+  }
+
   static void bs_free(void* ptr) 
   {
     delete ((BaseStream*) ptr);
@@ -21,7 +26,7 @@ extern "C"
   static const rb_data_type_t basestream_type = {
     "BaseStream",
     {
-      nullptr, // mark function
+      bs_mark, // mark function
       bs_free, // free function
       nullptr,  // memsize function
     },
@@ -62,14 +67,19 @@ void Init_BaseStream(VALUE mMediaInfoNative)
 
 /* ************************** BaseStream ************************************ */
 
-BaseStream::BaseStream(StreamType _type, unsigned int _idx, MediaInfoWrapper* _wrapper)
-: type(_type), idx(_idx), wrapper(_wrapper)
+BaseStream::BaseStream(StreamType _type, unsigned int _idx, MediaInfoWrapper* _wrapper, VALUE _owner)
+: type(_type), idx(_idx), wrapper(_wrapper), owner(_owner)
 {
 }
 
 VALUE BaseStream::wrap()
 {
   return TypedData_Wrap_Struct(stream_klasses[type], &basestream_type, this);
+}
+
+void BaseStream::mark() const
+{
+  rb_gc_mark(owner);
 }
 
 VALUE BaseStream::lookup(VALUE key) const

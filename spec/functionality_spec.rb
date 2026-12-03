@@ -29,6 +29,14 @@ describe MediaInfoNative::MediaInfo do
     end
   end
 
+  describe 'streams' do
+    it 'keeps the MediaInfo object alive' do
+      streams = MediaInfoNative::MediaInfo.new.tap { |mi| mi.open(video_mov) }.streams
+      10.times { GC.start }
+      expect(streams.first.lookup('Format')).to eq('MPEG-4')
+    end
+  end
+
   describe 'metadata' do
     it 'has #datasize' do
       subject.open(video_mov) do
