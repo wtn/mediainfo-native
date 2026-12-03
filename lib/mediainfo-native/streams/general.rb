@@ -7,7 +7,7 @@ module MediaInfoNative
     mediainfo_attr_reader :format, 'Format'
     alias_method :fmt, :format
     mediainfo_attr_reader :format_profile, 'Format_Profile'
-    mediainfo_attr_reader :format_info, 'Format_Info'
+    mediainfo_attr_reader :format_info, 'Format/Info'
     mediainfo_attr_reader :codec, 'Codec'
     mediainfo_attr_reader :overall_bit_rate, 'OverallBitRate'
     mediainfo_attr_reader :encoded_application_string, 'Encoded_Application/String'

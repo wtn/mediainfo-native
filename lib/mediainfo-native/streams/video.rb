@@ -37,11 +37,11 @@ module MediaInfoNative
     alias_method :color_space, :colorspace
 
     mediainfo_attr_reader :format, 'Format'
-    mediainfo_attr_reader :format_info, 'Format_Info'
+    mediainfo_attr_reader :format_info, 'Format/Info'
     mediainfo_attr_reader :format_profile, 'Format_Profile'
     mediainfo_attr_reader :format_version, 'Format_Version'
     mediainfo_attr_reader :format_settings_cabac, 'Format_Settings_CABAC'
-    mediainfo_attr_reader :format_settings_reframes, 'Format_Settings_ReFrames'
+    mediainfo_attr_reader :format_settings_reframes, 'Format_Settings_RefFrames'
     mediainfo_attr_reader :format_settings_matrix, 'Format_Settings_Matrix'
     mediainfo_attr_reader :format_settings_gop, 'Format_Settings_GOP'
     mediainfo_attr_reader :format_commercial, 'Format_Commercial'

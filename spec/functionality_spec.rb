@@ -60,6 +60,22 @@ describe MediaInfoNative::MediaInfo do
       end
     end
 
+    it 'has #format_info' do
+      subject.open(audio_caf) do
+        expect(subject.general.format_info).to eq('Core Audio Format')
+      end
+
+      subject.open(video_mov) do
+        expect(subject.video.format_info).to eq('Advanced Video Codec')
+      end
+    end
+
+    it 'has #format_settings_reframes' do
+      subject.open(video_mov) do
+        expect(subject.video.format_settings_reframes).to eq('4')
+      end
+    end
+
     it 'has #streamable?' do
       subject.open(video_mov) do
         expect(subject.general).to respond_to(:streamable?)
